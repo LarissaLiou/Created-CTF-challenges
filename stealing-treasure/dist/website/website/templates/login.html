@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login Page</title>
+        <link rel = 'stylesheet' href = '/static/css/index.css'>
+    </head>
+
+    <body>
+        
+        <h1>Login</h1>
+        <section>
+            <form action = '/login' method = 'post'>
+                <div>
+                    <label for = 'username'>Username</label>
+                    <input type = 'text' id = 'username' name = 'username' placeholder = 'username' required>
+                </div>
+                <div>
+                    <label for = 'password'>Password</label>
+                    <input type = 'password' id = 'password' name = 'password' placeholder = 'password' required>
+                </div>
+                <input value = 'Login' type = 'submit'>
+            </form>
+            <a href = '/register' class = 'green'>Don't have an account? register</a>
+            {% if alert_message %}
+                <p class = 'red'>{{ alert_message }}</p>
+            {% endif %}
+        </section>
+        
+    </body>
+</html>

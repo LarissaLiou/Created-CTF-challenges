@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Treasure gallery</title>
+        <link rel = 'stylesheet' href = '/static/css/index.css'>
+    </head>
+
+    <body>
+        <h1>Treasure gallery</h1>
+        <section class = 'grid'>
+            {% for ts in treasure %}
+            <div class = 'grid-item'>{{ ts }}</div>
+            {% endfor %}
+
+            <div class = 'nav'>
+                <button><a href = '/steal'>Steal Treasure</a></button>
+                <button><a href = '/password'>Change password</a></button>
+                <button><a href = '/logout'>Logout</a></button>
+            </div>
+            
+        </section>
+    </body>
+</html>

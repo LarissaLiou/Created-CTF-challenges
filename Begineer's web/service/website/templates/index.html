@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Begineer's web</title>
+        <link rel = 'stylesheet' href = '/static/css/style.css'>
+        <script src = '/static/javascript/index.js'></script>
+    </head>
+
+    <body>
+        <h1>Introduction to web exploitation</h1>
+        <section>
+            <h2>Basic concepts</h2>
+            <p>
+                A web application is a set of web pages that exists on a certain domain. In today,
+                it is built using all kinds of languages and frameworks like flask, nextjs, php etc.
+                Different programming languages, services and frameworks may consists flaws in their logic, resulting
+                in a web application vulnerability that can lead to exploitation techniques like
+                SQL Injection, Cross-site Scripting (XSS), Local File Inclusion (LFI) and more.
+            </p>
+
+            <p>
+                In this challenge, you will be introduced to some basics of web exploitation
+                that will be helpful to those new or fairly new in web exploitation.
+            </p>
+
+            <p>
+                In a web browser, you will be given the ability to utilise developer tools, accessible by
+                doing a <code>right click + inspect (or ctrl + shift + i)</code>. Through the developer tools,
+                you will be able to read the client-side code of the web application, access the console,
+                 check the requests made by the application and cookies the server uses
+                 (data used to store information about the user) and much more. I simply listed the more
+                 commonly used ones.
+            </p>
+        </section>
+
+        <section>
+            <h2>Challenge 1 - practical of developer tools</h2>
+            <p>As mentioned previously, we can use the developer tools to gain some information
+                of the web application. In this challenge, we want to <span class = 'red'>read the console
+                of the website.</span> Launch the developer tools using <code>right click + inspect
+                 (or ctrl + shift + i)</code> and click on the <code>console</code> tab
+            </p>
+
+            <p>Wow, congrats on first part of the flag, now let's take a look at the cookies tab, sometimes
+                the web application requires storing user details like the user session. If the user's session
+                is not encrypted securely, an attacker can forge a cookie to act as a privileged user like
+                an admin, gain privilege access to some of the functionalities of the website. Try to use
+                <code>cyberchef</code> to <span class = 'red'>decrypt this cookie.</span>
+            </p>
+
+            <p>Click below to view hint:</p>
+            <p onclick = "appear_and_hide(this)" class = 'bg-white'>Hint: If you cannot identify the encoding of
+                this cookie, this encoding is known through the <b>equal signs</b> found at the back
+            </p>
+        </section>
+
+        <section>
+            <h2>Challenge 2 - Using a proxy</h2>
+            <p>
+                It is impossible for a web browser to store information of all the websites. Hence, it stores
+                the information in the web server. Web applications makes requests to the web server to retrieve
+                the code of the website, which they can use to display the website.
+            </p>
+
+            <p>In between the application and the server, there is what is called fthe proxy, there is two
+                types of proxy, the forward and reverse proxy. The forward proxy allows interception and
+                modification of requests after the client sends them, which is being used for protecting
+                clients by masking the ip address etc. A reverse proxy sits right when the request reaches
+                the server, protecting the server by filtering certain ips, protecting certain endpoints etc.
+            </p>
+
+            <p>
+                An example of a forward proxy is <code>Burpsuite</code>, a popular forward proxy that
+            have simple functionalities to modify request. Using Burpsuite, click on the submit button and change
+            the request to a <span class = 'red'>POST request</span> to get the 3rd part of the flag
+            </p>
+
+            <form method = 'get'>
+                <input type = 'submit' value = 'submit'>
+            </form>
+
+            <p>Click below to view hint:</p>
+            <p onclick = "appear_and_hide(this)" class = 'bg-white'>Hint: If you have trouble downloading
+                Burpsuite, you can also send a post request via the request library in python
+                and you can send a post request through requests.post(url). Remember, google is your best
+                friend :&rpar;
+            </p>
+        </section>
+
+        <section>
+            <h2>Challenge 3 - Our first vulnerability, </h2>
+            <p>Now, I'll be introducing you to your first vulnerability. Real-world ctfs and cybersecurity
+                will be around the idea of a vulnerability in the web application and learning how to spot
+                and exploit them. Hence, let's take a look at a simple web vulnerability, <code>Local File 
+                Inclusion (LFI)</code>. LFI is where the web application allows you to load content of files
+                without filters, allowing you to loads files with sensitive information or one where only
+                admins (or those with higher privileges) are supposed to be able to access.
+            </p>
+
+            <p>
+                There is an endpoint <code>/read</code> where you can read blogs I have made, it takes in a filename
+                through the parameter <code>file</code>.
+                Try an endpoint like <span class = 'red'>/read?file=blogs1.txt</span>. I wonder if we can call some
+                other filenames to find the last flag
+            </p>
+
+            <p>Click below to view hint:</p>
+            <p onclick = "appear_and_hide(this)" class = 'bg-white'>Hint: try to read a file that likely have the flag,
+                search for files that likely contain flag in a ctf context.
+            </p>
+
+            <p>Remember, find the vulnerability and generate an exploit. Happy ctfing!!!</p>
+        </section>
+    </body>
+</html>

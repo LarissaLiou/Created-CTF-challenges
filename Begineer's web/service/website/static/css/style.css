@@ -1,0 +1,36 @@
+code{
+    background: grey;
+    border-radius: 0.3em;
+    padding: 0 0.2em;
+}
+
+h1, h2{
+    color: rgb(3, 252, 107);
+    margin-top: 3em;
+}
+
+input{
+    font-family: monospace;
+    border: 0px solid black;
+    cursor: pointer;
+    font-size: 1.1em;
+    border-radius: 0.1em;
+}
+
+body{
+    color: white;
+    background: black;
+    font-family: monospace;
+    font-size: 1.5em;
+    margin: 10vh 10vw;
+}
+
+.bg-white{
+    background-color: white;
+    cursor: pointer;
+}
+
+.red{
+    color: red;
+    font-weight: bold;
+}

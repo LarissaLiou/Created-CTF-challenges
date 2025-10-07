@@ -1,0 +1,77 @@
+body{
+    /* background-color: #303030; */
+    color: white;
+    font-family:'Courier New', Courier, monospace;
+    margin: 3vw;
+    background: url('/static/assets/background.jpg');
+    background-size: cover;
+}
+
+.green{
+    color: lightgreen;
+}
+
+.nav{
+    position: absolute;
+    top: 5vh;
+    right: 0vw;
+    background-color: rgb(33, 229, 33);
+    height: 2em;
+    padding: 0.5em;
+}
+
+.nav > button{
+    background-color: rgb(33, 229, 33);
+    height: 100%;
+    border: 0px solid black;
+    font-family:'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+.nav > button:hover{
+    filter: brightness(110%);
+    cursor: pointer;
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    place-items: center;
+}
+
+.grid-item{
+    background-color: rgb(0, 0, 0);
+    width: 25vw;
+    height: 10vh;
+    padding: 1em;
+    margin: 1em;
+    border-radius: 0.3em;
+    border: 1px solid black;
+    box-shadow: 0 0 var(--glow) yellow;
+    animation: glowAnimation 1.5s ease-in-out infinite;
+}
+
+.red{
+    color: red;
+}
+
+@keyframes glowAnimation{
+    0%{
+        --glow: 0px;
+    }
+    20%{
+        --glow: 5px;
+    }
+    40%{
+        --glow: 10px;
+    }
+    60%{
+        --glow: 10px;
+    }
+    80%{
+        --glow: 5px;
+    }
+    100%{
+        --glow: 0px;
+    }
+}
